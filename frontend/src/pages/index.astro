@@ -1,0 +1,12 @@
+---
+import AssetsPage from "@/components/pages/AssetsPage";
+import Layout from "@/layouts/Layout.astro";
+import { actions } from "astro:actions";
+
+const {data, error} = await Astro.callAction(actions.getUsers, undefined);
+console.log(data);
+---
+
+<Layout>
+  <AssetsPage client:only="react" users={data!.users} error={error} />
+</Layout>

@@ -1,0 +1,24 @@
+---
+import { GlobalConfetti } from "@/components/GlobalConfetti";
+import { Toaster } from "@/components/ui/toaster";
+import "@/styles/global.css";
+import "@fontsource/geist-mono";
+import "@fontsource/geist-sans";
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/strawberry.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Papaya</title>
+  </head>
+
+  <body>
+    <main><slot /></main>
+    <Toaster client:only="react" />
+    <GlobalConfetti client:only="react" />
+  </body>
+</html>
